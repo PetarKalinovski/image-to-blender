@@ -1,0 +1,16 @@
+# Python 3.12. Install torch and torchvision with the CUDA index first.
+numpy==2.2.6
+scipy>=1.14
+Pillow>=11
+opencv-python-headless>=4.10
+pymeshlab==2025.7.post1
+diffusers==0.33.1
+transformers==4.52.4
+huggingface-hub>=0.34,<1
+accelerate>=1,<2
+einops>=0.8
+omegaconf>=2.3
+scikit-image>=0.25
+trimesh>=4.6,<6
+PyYAML>=6
+tqdm>=4.65

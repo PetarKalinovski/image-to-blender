@@ -1,0 +1,4 @@
+include NOTICE.md CONTRIBUTING.md Notice.txt docs/model-license.txt
+recursive-include docs *.md
+recursive-include examples *.py
+include examples/vase.png

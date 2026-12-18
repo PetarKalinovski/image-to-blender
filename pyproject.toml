@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "image-to-blender"
+version = "0.1.0"
+description = "Turn an image into a Blender scene and GLB locally or on Modal"
+readme = "README.md"
+license-files = ["NOTICE.md", "Notice.txt", "docs/model-license.txt"]
+requires-python = ">=3.11"
+dependencies = ["Pillow>=11"]
+
+[project.scripts]
+img2blend = "img2blend.cli:main"
+
+[project.optional-dependencies]
+modal = ["modal>=1.1,<2"]
+mesh = [
+  "numpy>=2,<3", "scipy>=1.14", "trimesh>=4.6,<6",
+  "fast-simplification>=0.1.10", "xatlas>=0.0.9",
+]
+blender = ["bpy==5.3.1"]
+portrait = ["opencv-python-headless>=4.10", "libigl>=2.6.1"]
+dev = ["ruff>=0.11", "build"]
+
+[project.urls]
+Repository = "https://github.com/PetarKalinovski/image-to-blender"
+
+[tool.setuptools.package-data]
+img2blend = ["*.c", "*.txt"]
+
+[tool.ruff]
+line-length = 100
