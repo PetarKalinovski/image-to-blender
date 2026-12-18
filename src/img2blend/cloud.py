@@ -98,6 +98,17 @@ def app_for(stage):
             index_url="https://download.pytorch.org/whl/cu128",
         )
         .pip_install_from_requirements(str(HERE / "gpu.txt"))
+        .apt_install("libopengl0")  # PyMeshLab plugins
+        # Fail on missing inference dependencies before allocating a GPU.
+        .run_commands(
+            f"cd {HOME}/hunyuan/hy3dshape && python -c '"
+            "from hy3dshape.pipelines import Hunyuan3DDiTFlowMatchingPipeline; "
+            "from hy3dshape.models.denoisers.hunyuandit import HunYuanDiTPlain; "
+            "from hy3dshape.models.autoencoders import ShapeVAE; "
+            "from hy3dshape.models.conditioner import SingleImageEncoder; "
+            "from hy3dshape.schedulers import FlowMatchEulerDiscreteScheduler; "
+            "from hy3dshape.preprocessors import ImageProcessorV2'"
+        )
     )
     fn = app.function(
         image=bundle(gpu),
